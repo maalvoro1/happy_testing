@@ -1,11 +1,14 @@
+interface MockResponse {
+  data: any;
+  status: number;
+  cookies: { set: jest.Mock };
+}
+
 // Mock NextResponse
 jest.mock('next/server', () => ({
   NextResponse: {
     json: jest.fn((data, options) => {
-      const response = { data, status: options?.status || 200 };
-      response.cookies = {
-        set: jest.fn(),
-      };
+      const response: MockResponse = { data, status: options?.status || 200, cookies: { set: jest.fn() } };
       return response;
     }),
   },
